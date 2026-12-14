@@ -1,8 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
 
-// ============================================================================
-// DADOS CENTRALIZADOS DO SALÃO (edite aqui para atualizar todo o site)
-// ============================================================================
 const SITE = {
   nome: "Espaço Bárbara Coutinho",
   frase: "Cabelo, unhas, cílios e maquiagem em um só lugar, no Tibery.",
@@ -53,7 +50,6 @@ const SITE = {
       detalhe: "Produção social ou eventos com pele iluminada e duradoura.",
     },
   ],
-  // Substitua os blocos abaixo por URLs reais quando tiver as fotos autorizadas
   fotos: [
     { id: 1, legenda: "Finalização iluminada", proporcao: "alta", tom: "#E8B7B0" },
     { id: 2, legenda: "Unhas em gel", proporcao: "larga", tom: "#D98E86" },
@@ -75,13 +71,10 @@ export default function App() {
   const [periodoSelecionado, setPeriodoSelecionado] = useState(
     OPCOES_PERIODO[0]
   );
-
-  // Controla se o bloco de agendamento está visível na tela (para esconder o flutuante)
   const [agendamentoVisivel, setAgendamentoVisivel] = useState(false);
 
   const agendamentoRef = useRef(null);
 
-  // Aplica as variáveis de cor do objeto SITE diretamente no :root
   useEffect(() => {
     const root = document.documentElement;
     root.style.setProperty("--cor-escuro", SITE.cores.escuro);
@@ -89,7 +82,6 @@ export default function App() {
     root.style.setProperty("--cor-destaque", SITE.cores.destaque);
   }, []);
 
-  // Animação de aparição suave ao rolar a página
   useEffect(() => {
     const elementos = document.querySelectorAll(".revelar");
     const observador = new IntersectionObserver(
@@ -108,7 +100,6 @@ export default function App() {
     return () => observador.disconnect();
   }, []);
 
-  // Monitora a visibilidade do bloco de agendamento para ocultar o botão flutuante
   useEffect(() => {
     const alvo = agendamentoRef.current;
     if (!alvo) return;
@@ -124,14 +115,12 @@ export default function App() {
     return () => observadorAgendamento.disconnect();
   }, []);
 
-  // Monta a URL do WhatsApp com mensagem codificada
   const gerarLinkWhatsApp = () => {
     const periodoMinusculo = periodoSelecionado.toLowerCase();
     const mensagem = `Oi! Vim pelo site e quero agendar: ${servicoSelecionado}, ${diaSelecionado}, pela ${periodoMinusculo}.`;
     return `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(mensagem)}`;
   };
 
-  // Rola suavemente até o bloco de agendamento
   const rolarParaAgendamento = () => {
     if (agendamentoRef.current) {
       agendamentoRef.current.scrollIntoView({
@@ -141,7 +130,6 @@ export default function App() {
     }
   };
 
-  // Seleciona o serviço na lista e rola até o agendamento
   const handleEscolherServico = (nomeServico) => {
     setServicoSelecionado(nomeServico);
     rolarParaAgendamento();
@@ -149,7 +137,6 @@ export default function App() {
 
   return (
     <div className="pagina">
-      {/* Elemento decorativo orgânico no fundo do topo */}
       <div className="forma-organica-topo" aria-hidden="true">
         <svg viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path
@@ -159,7 +146,6 @@ export default function App() {
         </svg>
       </div>
 
-      {/* Cabeçalho minimalista */}
       <header className="cabecalho container">
         <a href="#topo" className="marca">
           {SITE.nome}
@@ -172,7 +158,6 @@ export default function App() {
       </header>
 
       <main id="topo">
-        {/* 1. ABERTURA (HERO ENXUTO NO MOBILE + AGENDAMENTO AO LADO NO DESKTOP) */}
         <section className="abertura container">
           <div className="hero-texto">
             <span className="etiqueta-bairro">{SITE.cidade}</span>
@@ -181,7 +166,6 @@ export default function App() {
             </h1>
             <p className="subtitulo-hero">{SITE.frase}</p>
 
-            {/* Botão principal exibido apenas no mobile/tablet */}
             <button
               type="button"
               className="botao-ir-agendar"
@@ -205,7 +189,6 @@ export default function App() {
             </button>
           </div>
 
-          {/* Bloco de agendamento (logo abaixo do hero no mobile; na coluna direita no desktop) */}
           <aside
             id="agendamento"
             ref={agendamentoRef}
@@ -219,7 +202,6 @@ export default function App() {
               </span>
             </div>
 
-            {/* 1. Escolha de Serviço via Select Nativo Estilizado */}
             <div className="grupo-escolha">
               <label className="label-escolha" htmlFor="select-servico">
                 1. O que vamos fazer?
@@ -254,7 +236,6 @@ export default function App() {
               </div>
             </div>
 
-            {/* 2. Escolha de Dia */}
             <div className="grupo-escolha">
               <span className="label-escolha" id="label-dia">
                 2. Quando fica bom?
@@ -281,7 +262,6 @@ export default function App() {
               </div>
             </div>
 
-            {/* 3. Escolha de Período */}
             <div className="grupo-escolha">
               <span className="label-escolha" id="label-periodo">
                 3. Qual período?
@@ -333,7 +313,6 @@ export default function App() {
           </aside>
         </section>
 
-        {/* 2. SERVIÇOS E PREÇOS (LISTA INTERATIVA EDITORIAL) */}
         <section id="servicos" className="secao-servicos container revelar">
           <div className="cabecalho-secao">
             <h2 className="titulo-secao">
@@ -379,7 +358,6 @@ export default function App() {
           </ul>
         </section>
 
-        {/* 3. GALERIA ASSIMÉTRICA (PLACEHOLDERS PRONTOS PARA FOTOS REAIS) */}
         <section id="galeria" className="secao-galeria container revelar">
           <div className="cabecalho-secao cabecalho-galeria">
             <h2 className="titulo-secao">
@@ -410,7 +388,6 @@ export default function App() {
           </div>
         </section>
 
-        {/* 4. ONDE ESTAMOS + HORÁRIOS + GOOGLE MAPS */}
         <section id="endereco" className="secao-local container revelar">
           <div className="grid-local">
             <div className="local-info">
@@ -462,7 +439,6 @@ export default function App() {
         </section>
       </main>
 
-      {/* 5. RODAPÉ COM INSTAGRAM */}
       <footer className="rodape container">
         <div className="rodape-conteudo">
           <div>
@@ -496,7 +472,6 @@ export default function App() {
         </div>
       </footer>
 
-      {/* Botão flutuante de WhatsApp no celular (oculta quando o bloco de agendamento está visível) */}
       <a
         href={gerarLinkWhatsApp()}
         target="_blank"
