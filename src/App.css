@@ -1,0 +1,959 @@
+/* ============================================================================
+   VARIÁVEIS E CONFIGURAÇÕES GLOBAIS
+   ============================================================================ */
+:root {
+  --cor-escuro: #3a1f26;
+  --cor-claro: #fbf0ec;
+  --cor-destaque: #d98e86;
+
+  /* Neutros derivados da paleta principal */
+  --cor-superficie: #fff8f6;
+  --cor-borda: rgba(58, 31, 38, 0.16);
+  --cor-texto-suave: rgba(58, 31, 38, 0.74);
+
+  --fonte-display: "Fraunces", Georgia, serif;
+  --fonte-corpo: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --raio-grande: 28px;
+  --raio-medio: 16px;
+  --raio-pilula: 999px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--cor-claro);
+  color: var(--cor-escuro);
+  font-family: var(--fonte-corpo);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Foco visível para navegação por teclado */
+:focus-visible {
+  outline: 3px solid var(--cor-escuro);
+  outline-offset: 3px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-inline: 20px;
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding-inline: 40px;
+  }
+}
+
+.pagina {
+  position: relative;
+  min-height: 100vh;
+}
+
+/* ============================================================================
+   ELEMENTO ORGÂNICO DO HERO (SVG ANIMADO APENAS COM TRANSFORM/OPACITY)
+   ============================================================================ */
+.forma-organica-topo {
+  position: absolute;
+  top: -110px;
+  right: -140px;
+  width: 380px;
+  height: 380px;
+  color: var(--cor-destaque);
+  opacity: 0.24;
+  pointer-events: none;
+  z-index: 0;
+  animation: flutuarOrganico 16s ease-in-out infinite alternate;
+}
+
+@media (min-width: 768px) {
+  .forma-organica-topo {
+    top: -140px;
+    right: -80px;
+    width: 620px;
+    height: 620px;
+  }
+}
+
+@keyframes flutuarOrganico {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  100% {
+    transform: translate3d(-24px, 18px, 0) rotate(12deg) scale(1.05);
+  }
+}
+
+/* ============================================================================
+   CABEÇALHO
+   ============================================================================ */
+.cabecalho {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 24px;
+  padding-bottom: 20px;
+}
+
+.marca {
+  font-family: var(--fonte-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--cor-escuro);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+
+.nav-links {
+  display: none;
+  gap: 28px;
+}
+
+@media (min-width: 768px) {
+  .marca {
+    font-size: 1.3rem;
+  }
+  .nav-links {
+    display: flex;
+  }
+}
+
+.nav-links a {
+  color: var(--cor-escuro);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 2px;
+  background-color: var(--cor-destaque);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.25s ease;
+}
+
+.nav-links a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* ============================================================================
+   1. ABERTURA (HERO NO MOBILE + AGENDAMENTO LOGO ABAIXO / AO LADO NO DESKTOP)
+   ============================================================================ */
+.abertura {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+  padding-bottom: 72px;
+}
+
+/* No celular, o hero ocupa a abertura inicial com respiro antes do agendamento */
+.hero-texto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: calc(100svh - 110px);
+  padding-block: 24px 32px;
+}
+
+@media (min-width: 1024px) {
+  .abertura {
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: center;
+    gap: 56px;
+    padding-top: 40px;
+    padding-bottom: 112px;
+  }
+
+  .hero-texto {
+    min-height: auto;
+    padding-block: 0;
+  }
+}
+
+.etiqueta-bairro {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--cor-escuro);
+  background-color: rgba(217, 142, 134, 0.28);
+  padding: 6px 14px;
+  border-radius: var(--raio-pilula);
+  margin-bottom: 20px;
+}
+
+.titulo-hero {
+  font-family: var(--fonte-display);
+  font-weight: 700;
+  font-size: clamp(2.5rem, 6.2vw, 4.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: var(--cor-escuro);
+  margin-bottom: 20px;
+  animation: entradaHero 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.titulo-hero em {
+  font-style: italic;
+  font-weight: 500;
+  color: #a84d45;
+}
+
+.subtitulo-hero {
+  font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+  color: var(--cor-texto-suave);
+  max-width: 44ch;
+  animation: entradaHero 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+/* Botão principal do hero no mobile para descer até o agendamento */
+.botao-ir-agendar {
+  margin-top: 28px;
+  appearance: none;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  background-color: var(--cor-escuro);
+  color: var(--cor-claro);
+  font-family: var(--fonte-corpo);
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 14px 26px;
+  border-radius: var(--raio-pilula);
+  cursor: pointer;
+  animation: entradaHero 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.botao-ir-agendar:hover {
+  transform: translateY(-2px);
+  opacity: 0.94;
+}
+
+/* No desktop o bloco já está visível ao lado, então escondemos o botão de âncora */
+@media (min-width: 1024px) {
+  .botao-ir-agendar {
+    display: none;
+  }
+}
+
+@keyframes entradaHero {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Painel de Agendamento */
+.painel-agendamento {
+  width: 100%;
+  max-width: 100%;
+  background-color: var(--cor-superficie);
+  border: 1.5px solid var(--cor-borda);
+  border-radius: var(--raio-grande);
+  padding: 24px;
+  animation: entradaHero 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+@media (min-width: 768px) {
+  .painel-agendamento {
+    padding: 32px;
+  }
+}
+
+.painel-cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.painel-passo {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--cor-texto-suave);
+}
+
+.painel-selecao-atual {
+  font-family: var(--fonte-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--cor-escuro);
+}
+
+.grupo-escolha {
+  margin-bottom: 20px;
+}
+
+.label-escolha {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: var(--cor-escuro);
+}
+
+/* Campo Select Nativo Estilizado (mesma altura e borda dos chips) */
+.campo-select-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.campo-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  width: 100%;
+  height: 46px;
+  border: 1.5px solid var(--cor-borda);
+  background-color: var(--cor-claro);
+  color: var(--cor-escuro);
+  font-family: var(--fonte-corpo);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.2;
+  padding: 0 44px 0 18px;
+  border-radius: var(--raio-pilula);
+  cursor: pointer;
+  text-overflow: ellipsis;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.campo-select:hover {
+  border-color: var(--cor-escuro);
+}
+
+.campo-select:focus-visible {
+  border-color: var(--cor-escuro);
+  outline: 3px solid var(--cor-escuro);
+  outline-offset: 2px;
+}
+
+.icone-select {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--cor-escuro);
+  pointer-events: none;
+}
+
+.linha-chips {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+/* Altura e largura proporcional padronizadas para os botões de escolha */
+.chip {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 46px;
+  border: 1.5px solid var(--cor-borda);
+  background-color: transparent;
+  color: var(--cor-escuro);
+  font-family: var(--fonte-corpo);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.2;
+  padding: 0 10px;
+  border-radius: var(--raio-pilula);
+  cursor: pointer;
+  text-align: center;
+  white-space: nowrap;
+  transition: transform 0.18s ease, background-color 0.18s ease,
+    border-color 0.18s ease, color 0.18s ease;
+}
+
+.chip:hover {
+  border-color: var(--cor-escuro);
+  transform: translateY(-1px);
+}
+
+.chip.ativo {
+  background-color: var(--cor-escuro);
+  border-color: var(--cor-escuro);
+  color: var(--cor-claro);
+}
+
+.botao-agendar {
+  margin-top: 8px;
+  width: 100%;
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background-color: var(--cor-destaque);
+  color: var(--cor-escuro);
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  padding: 14px 24px;
+  border-radius: var(--raio-pilula);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.botao-agendar:hover {
+  transform: translateY(-2px);
+  opacity: 0.94;
+}
+
+/* ============================================================================
+   2. SERVIÇOS E PREÇOS (LISTA EDITORIAL INTERATIVA)
+   ============================================================================ */
+.secao-servicos {
+  padding-top: 40px;
+  padding-bottom: 88px;
+}
+
+@media (min-width: 1024px) {
+  .secao-servicos {
+    padding-top: 64px;
+    padding-bottom: 120px;
+  }
+}
+
+.cabecalho-secao {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+@media (min-width: 768px) {
+  .cabecalho-secao {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 52px;
+  }
+}
+
+.titulo-secao {
+  font-family: var(--fonte-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 4.5vw, 3.3rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+.titulo-secao em {
+  font-style: italic;
+  font-weight: 500;
+}
+
+.apoio-secao {
+  font-size: 0.98rem;
+  color: var(--cor-texto-suave);
+  max-width: 36ch;
+}
+
+.lista-servicos {
+  list-style: none;
+  border-top: 1.5px solid var(--cor-escuro);
+}
+
+.item-servico-wrapper {
+  border-bottom: 1.5px solid var(--cor-borda);
+}
+
+.item-servico {
+  width: 100%;
+  appearance: none;
+  background: transparent;
+  border: none;
+  color: var(--cor-escuro);
+  font-family: var(--fonte-corpo);
+  text-align: left;
+  padding: 24px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+@media (min-width: 768px) {
+  .item-servico {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 30px 20px;
+  }
+}
+
+.item-servico:hover {
+  background-color: rgba(217, 142, 134, 0.16);
+}
+
+.item-servico.selecionado {
+  background-color: rgba(217, 142, 134, 0.28);
+}
+
+.servico-esquerda {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .servico-esquerda {
+    gap: 28px;
+  }
+}
+
+.servico-numero {
+  font-family: var(--fonte-display);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--cor-texto-suave);
+}
+
+.servico-nome {
+  display: block;
+  font-family: var(--fonte-display);
+  font-size: clamp(1.3rem, 2.5vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+
+.servico-detalhe {
+  font-size: 0.94rem;
+  color: var(--cor-texto-suave);
+}
+
+.servico-direita {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-left: 34px;
+}
+
+@media (min-width: 768px) {
+  .servico-direita {
+    padding-left: 0;
+    gap: 20px;
+  }
+}
+
+.servico-tempo {
+  font-size: 0.85rem;
+  color: var(--cor-texto-suave);
+}
+
+.servico-preco {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.servico-acao {
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: var(--raio-pilula);
+  border: 1.5px solid var(--cor-escuro);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.item-servico:hover .servico-acao,
+.item-servico.selecionado .servico-acao {
+  background-color: var(--cor-escuro);
+  color: var(--cor-claro);
+}
+
+/* ============================================================================
+   3. GALERIA ASSIMÉTRICA (PLACEHOLDERS PRONTOS PARA FOTOS)
+   ============================================================================ */
+.secao-galeria {
+  padding-bottom: 96px;
+}
+
+@media (min-width: 1024px) {
+  .secao-galeria {
+    padding-bottom: 132px;
+  }
+}
+
+.mosaico-galeria {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 640px) {
+  .mosaico-galeria {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .mosaico-galeria {
+    grid-template-columns: repeat(12, 1fr);
+    gap: 28px;
+    align-items: start;
+  }
+
+  .mosaico-galeria .bloco-foto:nth-child(1) {
+    grid-column: span 5;
+  }
+  .mosaico-galeria .bloco-foto:nth-child(2) {
+    grid-column: span 7;
+    margin-top: 44px;
+  }
+  .mosaico-galeria .bloco-foto:nth-child(3) {
+    grid-column: span 4;
+  }
+  .mosaico-galeria .bloco-foto:nth-child(4) {
+    grid-column: span 4;
+    margin-top: 28px;
+  }
+  .mosaico-galeria .bloco-foto:nth-child(5) {
+    grid-column: span 4;
+  }
+  .mosaico-galeria .bloco-foto:nth-child(6) {
+    grid-column: 4 / span 6;
+  }
+}
+
+.bloco-foto {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.placeholder-visual,
+.bloco-foto img {
+  width: 100%;
+  border-radius: var(--raio-medio);
+  object-fit: cover;
+  display: flex;
+  align-items: flex-end;
+  padding: 18px;
+  background-color: var(--tom-placeholder, var(--cor-destaque));
+  transition: transform 0.35s ease;
+}
+
+.bloco-foto:hover .placeholder-visual,
+.bloco-foto:hover img {
+  transform: scale(0.985);
+}
+
+.proporcao-alta .placeholder-visual,
+.proporcao-alta img {
+  aspect-ratio: 4 / 5;
+}
+
+.proporcao-larga .placeholder-visual,
+.proporcao-larga img {
+  aspect-ratio: 16 / 10;
+}
+
+.proporcao-quadrada .placeholder-visual,
+.proporcao-quadrada img {
+  aspect-ratio: 1 / 1;
+}
+
+.placeholder-tag {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background-color: var(--cor-claro);
+  color: var(--cor-escuro);
+  padding: 5px 12px;
+  border-radius: var(--raio-pilula);
+}
+
+.legenda-foto {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--cor-escuro);
+}
+
+/* ============================================================================
+   4. ONDE ESTAMOS + HORÁRIOS
+   ============================================================================ */
+.secao-local {
+  padding-bottom: 96px;
+}
+
+.grid-local {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  background-color: var(--cor-escuro);
+  color: var(--cor-claro);
+  border-radius: var(--raio-grande);
+  padding: 32px 24px;
+}
+
+@media (min-width: 900px) {
+  .grid-local {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 56px;
+    padding: 56px;
+    align-items: center;
+  }
+}
+
+.grid-local .etiqueta-bairro {
+  background-color: rgba(251, 240, 236, 0.14);
+  color: var(--cor-claro);
+}
+
+.endereco-texto {
+  font-style: normal;
+  font-size: 1.15rem;
+  margin-top: 16px;
+  margin-bottom: 28px;
+  color: rgba(251, 240, 236, 0.88);
+}
+
+.link-mapa {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--cor-destaque);
+  color: var(--cor-escuro);
+  font-weight: 700;
+  text-decoration: none;
+  padding: 14px 22px;
+  border-radius: var(--raio-pilula);
+  transition: transform 0.2s ease;
+}
+
+.link-mapa:hover {
+  transform: translateY(-2px);
+}
+
+.bloco-horarios {
+  background-color: rgba(251, 240, 236, 0.08);
+  border: 1px solid rgba(251, 240, 236, 0.16);
+  border-radius: var(--raio-medio);
+  padding: 24px;
+}
+
+.titulo-horarios {
+  font-family: var(--fonte-display);
+  font-size: 1.35rem;
+  margin-bottom: 18px;
+}
+
+.lista-horarios {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.linha-horario {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(251, 240, 236, 0.14);
+  font-size: 0.96rem;
+}
+
+.linha-horario dt {
+  font-weight: 700;
+}
+
+.linha-horario dd {
+  color: rgba(251, 240, 236, 0.85);
+}
+
+.nota-horario {
+  font-size: 0.88rem;
+  color: rgba(251, 240, 236, 0.72);
+}
+
+/* ============================================================================
+   5. RODAPÉ + BOTÃO FLUTUANTE MOBILE
+   ============================================================================ */
+.rodape {
+  padding-top: 24px;
+  padding-bottom: 96px;
+  border-top: 1px solid var(--cor-borda);
+}
+
+@media (min-width: 768px) {
+  .rodape {
+    padding-bottom: 48px;
+  }
+}
+
+.rodape-conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (min-width: 640px) {
+  .rodape-conteudo {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.rodape-marca {
+  font-family: var(--fonte-display);
+  font-size: 1.15rem;
+  display: block;
+}
+
+.rodape-cidade {
+  font-size: 0.9rem;
+  color: var(--cor-texto-suave);
+}
+
+.link-instagram {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--cor-escuro);
+  font-weight: 700;
+  text-decoration: none;
+  padding: 10px 18px;
+  border: 1.5px solid var(--cor-escuro);
+  border-radius: var(--raio-pilula);
+  align-self: flex-start;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.link-instagram:hover {
+  background-color: var(--cor-escuro);
+  color: var(--cor-claro);
+}
+
+/* Botão flutuante exclusivo para telas menores */
+.whatsapp-flutuante {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--cor-escuro);
+  color: var(--cor-claro);
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  padding: 14px 20px;
+  border-radius: var(--raio-pilula);
+  border: 2px solid var(--cor-destaque);
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.whatsapp-flutuante:hover {
+  transform: translateY(-2px);
+}
+
+/* Esconde suavemente quando o bloco de agendamento está visível */
+.whatsapp-flutuante.oculto {
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+}
+
+@media (min-width: 1024px) {
+  .whatsapp-flutuante {
+    display: none;
+  }
+}
+
+/* ============================================================================
+   ANIMAÇÕES DE ROLAGEM E ACESSIBILIDADE (PREFERS-REDUCED-MOTION)
+   ============================================================================ */
+.revelar {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.revelar.visivel {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .forma-organica-topo,
+  .titulo-hero,
+  .subtitulo-hero,
+  .botao-ir-agendar,
+  .painel-agendamento {
+    animation: none;
+  }
+
+  .revelar {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .campo-select,
+  .chip,
+  .botao-agendar,
+  .botao-ir-agendar,
+  .item-servico,
+  .placeholder-visual,
+  .link-mapa,
+  .link-instagram,
+  .whatsapp-flutuante {
+    transition: none;
+  }
+}
